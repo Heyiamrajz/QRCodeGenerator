@@ -1,29 +1,24 @@
-import qrcode 
-qr=qrcode.QRCode( 
-    version=5, 
-    box_size=5,
-    border=7
-)
-print("Welcome to QR Code Generator \n") 
-data=input("Please enter the link or the data that needs to be converted in QR\n")
-# data="https://www.facebook.com/rajzdkl99" 
-# This was previous code which specify the data to be generated beforehand but in new code user have access to change the data that needs to make qrcode.
-qr.add_data(data)
-qr.make(fit=True)
-img=qr.make_image(fill="black", back_color="white")
-img.save("generatedqr.png")
-# line 1 : This is the first Step to make QRcode // here we will import module named qrcode 
-# line 2 : here we will create object( QRCode ) and we are giving refrence to the the module (qrcode)
-# line 3 : here we can make the size of qr by specifying the version
-# line 4 : here we can make the box size of qr by specifying the box_size
-# line 5 : here we can give desire outside border 
-# line 9 : we are creating a variable for storing the data that needs to be generated as QR  
-# line 11 : this is a method add_data which stores the data   
-# line 13 : this is also a method which will make image and we can change the colors
-# line 14 : and the last step we will call a method save or we can also give another variable that allows user to choose the desired name for the QR 
+import qrcode
 
 
+def generate(data, output="generatedqr.png"):
+    if not data.strip():
+        raise ValueError("Enter a link or text to encode.")
+    qr = qrcode.QRCode(box_size=8, border=4)
+    qr.add_data(data)
+    qr.make(fit=True)
+    image = qr.make_image(fill_color="black", back_color="white").convert("RGB")
+    image.save(output)
 
 
+def main():
+    data = input("Enter the link or text to encode: ")
+    try:
+        generate(data)
+    except (ValueError, qrcode.exceptions.DataOverflowError) as error:
+        raise SystemExit(str(error) or "The text is too long for a QR code.")
+    print("Saved generatedqr.png")
 
-  
+
+if __name__ == "__main__":
+    main()

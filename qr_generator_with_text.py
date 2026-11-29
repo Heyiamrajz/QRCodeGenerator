@@ -2,25 +2,38 @@ import qrcode
 from PIL import Image, ImageDraw, ImageFont
 
 
-def gen_qrcode(data, message):
-    try:
-    qr = qrcode.QRCode(box_size=10, border=6)  # Increase border size to 6
-
-        qr.add_data(data)
-        qr.make(fit=True)
-        img = qr.make_image(fill_color="black", back_color="white")
-
-        draw = ImageDraw.Draw(img)
-        font = ImageFont.truetype("qrfont.ttf", 30)
-
-        draw.text((20, 20), message, font=font)  # Position message at the top-left
-
-        img.save("Generated_QR.png")
+def gen_qrcode(data, message, output="Generated_QR.png"):
+    if not data.strip():
+        raise ValueError("Enter a link or text to encode.")
+    code = qrcode.QRCode(box_size=8, border=4)
+    code.add_data(data)
+    code.make(fit=True)
+    qr = code.make_image(fill_color="black", back_color="white").convert("RGB")
+    caption = " ".join(message.split())
+    if not caption:
+        qr.save(output)
         return True, data
-    except Exception:
-        raise Exception("Error occurred in gen_qrcode function")
 
-# Example usage
-data_input = input("Enter data for QR: ")
-message_input = input("Enter message to be Displayed at Top Left of QR: ")
-gen_qrcode(data_input, message_input)
+    font = ImageFont.load_default(size=24)
+    canvas = Image.new("RGB", (max(qr.width, 600), qr.height + 80), "white")
+    canvas.paste(qr, ((canvas.width - qr.width) // 2, 65))
+    draw = ImageDraw.Draw(canvas)
+    while caption and draw.textlength(caption, font=font) > canvas.width - 32:
+        caption = caption[:-1]
+    draw.text((canvas.width / 2, 28), caption, fill="black", font=font, anchor="mm")
+    canvas.save(output)
+    return True, data
+
+
+def main():
+    data = input("Enter data for QR: ")
+    caption = input("Enter an optional caption: ")
+    try:
+        gen_qrcode(data, caption)
+    except (ValueError, qrcode.exceptions.DataOverflowError) as error:
+        raise SystemExit(str(error) or "The text is too long for a QR code.")
+    print("Saved Generated_QR.png")
+
+
+if __name__ == "__main__":
+    main()

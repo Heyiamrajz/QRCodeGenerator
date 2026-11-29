@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Turn a link or a short piece of text into a printable QR code on your device.">
+<title>QR Code Generator</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="shell"><a href="/">Project Hub</a></div></header>
+<main class="shell"><section class="intro"><h1>QR Code Generator</h1><p>Turn a link or a short piece of text into a printable QR code on your device.</p></section>
+
+<section class="panel"><h2>Create a QR code</h2><form id="qr-form">
+<label>Link or text<textarea id="payload" rows="4" maxlength="1500" placeholder="https://example.com" required></textarea></label>
+<button type="submit">Generate QR code</button><button class="secondary" id="sample" type="button">Use sample link</button></form>
+<output id="status" role="status"></output><canvas id="code" aria-label="Generated QR code" role="img" hidden></canvas>
+<a class="action" id="download" download="qr-code.png" hidden>Download PNG</a></section>
+
+<footer><a href="https://github.com/Heyiamrajz/QRCodeGenerator">Project on GitHub</a></footer></main>
+<script src="vendor.js" defer></script>
+<script src="app.js" defer></script>
